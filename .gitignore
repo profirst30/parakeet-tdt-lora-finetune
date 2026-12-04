@@ -1,0 +1,48 @@
+# Private secrets & environment
+.env
+.env.*
+!.env.example
+
+# Personal local notes & personal glossary (never pushed to GitHub)
+notes/
+configs/glossary.txt
+
+# Private audio, video, raw API dumps & datasets
+data/
+models/
+results/*.zip
+results/*_preds.jsonl
+results/*_report.json
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.flac
+*.ogg
+
+# Model weights & checkpoints
+*.nemo
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Python / uv / Jupyter
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

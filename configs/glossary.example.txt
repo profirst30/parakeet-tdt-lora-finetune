@@ -1,0 +1,27 @@
+# Example domain glossary for Term Accuracy evaluation
+# Copy this file to configs/glossary.txt (gitignored) and add your own domain terms.
+# One term or phrase per line; lines starting with # are ignored.
+
+fine-tuning
+LoRA
+dataset
+benchmark
+KPI
+ROI
+churn
+pipeline
+workflow
+API
+backend
+frontend
+machine learning
+deep learning
+inference
+latency
+prompt
+token
+n8n
+SMTP
+SMS
+WhatsApp
+stand-by

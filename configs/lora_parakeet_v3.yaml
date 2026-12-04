@@ -1,0 +1,41 @@
+# Versioned hyperparameters for Parakeet v3 encoder LoRA fine-tuning (v1.1)
+# Sized for ~15 min training audio (100 clips) on a Google Colab T4 (15 GB VRAM).
+
+model:
+  pretrained_name: "nvidia/parakeet-tdt-0.6b-v3"
+  # FastConformer-TDT (~638M params): adapt encoder only; freeze LSTM decoder
+  # and TDT joint network to preserve general multilingual accuracy.
+  freeze_decoder: true
+  freeze_joint: true
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  # Attention and feed-forward linear projections inside FastConformer blocks
+  target_module_names:
+    - "linear_q"
+    - "linear_k"
+    - "linear_v"
+    - "linear_out"
+    - "linear1"
+    - "linear2"
+
+training:
+  seed: 42
+  max_epochs: 10
+  batch_size: 2                 # Safe VRAM footprint for Colab T4 (15 GB)
+  accumulate_grad_batches: 4    # Effective batch size = 8 clips / optimizer step
+  precision: "16-mixed"         # Native FP16 Tensor Cores on T4
+  learning_rate: 5.0e-5
+  min_learning_rate: 5.0e-6
+  weight_decay: 1.0e-3
+  warmup_steps: 10
+  gradient_clip_val: 1.0
+  freeze_batchnorm: true        # Critical on micro-batch=2 to prevent FLEURS FR forgetting
+  spec_augment: true            # Time/frequency masking regularization
+
+checkpointing:
+  monitor: "val_wer"
+  save_merged_nemo: "parakeet_v3_lora_v1_1_merged.nemo"
+  save_adapter_pt: "parakeet_v3_lora_v1_1_best_adapter.pt"
